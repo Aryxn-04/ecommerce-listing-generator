@@ -9,7 +9,80 @@
 <body>
     <main class="container">
         <h1>E-Commerce Listing Generator</h1>
-        <p>Generate Amazon &amp; Flipkart product titles, bullet points, and descriptions.</p>
+        <p class="subtitle">Generate SEO-ready Amazon &amp; Flipkart titles, bullet points, and descriptions.</p>
+
+        {% if error %}
+            <div class="alert-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="/" class="listing-form">
+            <label for="product_name">Product Name *</label>
+            <input
+                type="text"
+                id="product_name"
+                name="product_name"
+                placeholder="e.g., Stainless Steel Insulated Water Bottle 1L"
+                value="{{ form_data.get('product_name', '') }}"
+                required
+            >
+
+            <div class="row">
+                <div class="col">
+                    <label for="platform">Platform</label>
+                    <select id="platform" name="platform">
+                        <option value="Amazon" {% if form_data.get('platform') == 'Amazon' %}selected{% endif %}>Amazon</option>
+                        <option value="Flipkart" {% if form_data.get('platform') == 'Flipkart' %}selected{% endif %}>Flipkart</option>
+                    </select>
+                </div>
+
+                <div class="col">
+                    <label for="tone">Tone</label>
+                    <select id="tone" name="tone">
+                        <option value="Professional" {% if form_data.get('tone') == 'Professional' %}selected{% endif %}>Professional</option>
+                        <option value="Persuasive" {% if form_data.get('tone') == 'Persuasive' %}selected{% endif %}>Persuasive</option>
+                        <option value="Concise" {% if form_data.get('tone') == 'Concise' %}selected{% endif %}>Concise</option>
+                    </select>
+                </div>
+            </div>
+
+            <label for="category">Category (Optional)</label>
+            <input
+                type="text"
+                id="category"
+                name="category"
+                placeholder="e.g., Kitchen &amp; Home, Electronics, Fashion"
+                value="{{ form_data.get('category', '') }}"
+            >
+
+            <label for="features">Key Features &amp; Specs *</label>
+            <textarea
+                id="features"
+                name="features"
+                rows="4"
+                placeholder="e.g., 304 stainless steel, keeps water cold 24 hrs / hot 12 hrs, leak-proof lid, BPA-free"
+                required
+            >{{ form_data.get('features', '') }}</textarea>
+
+            <button type="submit">Generate Listing</button>
+        </form>
+
+        {% if result %}
+            <section class="result-card">
+                <h2>Generated Listing</h2>
+                <h3>Title</h3>
+                <p>{{ result.title }}</p>
+
+                <h3>Key Bullet Points</h3>
+                <ul>
+                    {% for bullet in result.bullets %}
+                        <li>{{ bullet }}</li>
+                    {% endfor %}
+                </ul>
+
+                <h3>Description</h3>
+                <p>{{ result.description }}</p>
+            </section>
+        {% endif %}
     </main>
 </body>
 </html>
