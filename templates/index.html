@@ -16,7 +16,7 @@
         {% endif %}
 
         <form method="POST" action="/" class="listing-form">
-            <label for="product_name">Product Name *</label>
+            <label for="product_name">Enter your Product Name</label>
             <input
                 type="text"
                 id="product_name"
@@ -63,7 +63,7 @@
                 required
             >{{ form_data.get('features', '') }}</textarea>
 
-            <button type="submit">Generate Listing</button>
+            <button type="submit">Create My Listing</button>
         </form>
 
         {% if result %}
